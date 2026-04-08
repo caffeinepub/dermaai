@@ -1,0 +1,25 @@
+{
+  "overview": "DermaAI is an AI-powered skin disease detection assistant that guides users from login through image capture, symptom input, and AI analysis to doctor recommendations — all in a clean medical-themed interface.",
+  "features": [
+    "Internet Identity login with protected dashboard",
+    "Permission & consent screen for camera, location, and data usage",
+    "Camera capture and image upload with live preview",
+    "Symptom input form with checkboxes and dropdowns",
+    "AI skin disease prediction with confidence scores and explanations",
+    "Treatment and skincare recommendations per diagnosis",
+    "GPS-based nearby dermatologist finder with Google Maps links",
+    "Personalized dashboard with analysis history and skin health timeline",
+    "AI medical disclaimer prominently displayed"
+  ],
+  "category": "health-wellness",
+  "tags": [
+    "healthcare",
+    "ai",
+    "skin-disease",
+    "dermatology",
+    "image-analysis",
+    "medical",
+    "symptom-checker"
+  ],
+  "last_updated": "2026-04-08T10:00:47.405Z"
+}

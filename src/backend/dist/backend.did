@@ -1,0 +1,55 @@
+type SymptomInput = 
+ record {
+   ageGroup: text;
+   drySkin: bool;
+   duration: text;
+   itching: bool;
+   notes: text;
+   pain: bool;
+   redness: bool;
+   swelling: bool;
+ };
+type Prediction = 
+ record {
+   careRecommendations: vec text;
+   causes: vec text;
+   confidence: float64;
+   disease: text;
+   explanation: text;
+ };
+type PermissionsRecord = 
+ record {
+   cameraGranted: bool;
+   dataUsageGranted: bool;
+   locationGranted: bool;
+   owner: principal;
+ };
+type PermissionsInput = 
+ record {
+   cameraGranted: bool;
+   dataUsageGranted: bool;
+   locationGranted: bool;
+ };
+type AnalysisPublic = 
+ record {
+   createdAt: int;
+   id: text;
+   imageUrl: text;
+   owner: principal;
+   prediction: Prediction;
+   symptoms: SymptomInput;
+ };
+service : {
+  createAnalysis: (imageUrl: text, symptoms: SymptomInput) ->
+   (AnalysisPublic);
+  deleteAnalysis: (id: text) -> (bool);
+  getAnalysis: (id: text) -> (opt AnalysisPublic) query;
+  getPermissions: () -> (opt PermissionsRecord) query;
+  listAnalyses: () -> (vec AnalysisPublic) query;
+  runAnalysis: (imageUrl: text, symptoms: SymptomInput) ->
+   (variant {
+      err: text;
+      ok: Prediction;
+    });
+  savePermissions: (input: PermissionsInput) -> ();
+}
